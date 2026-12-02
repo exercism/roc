@@ -1,7 +1,6 @@
 ## Example solution
 
 import parser.Parser
-import parser.Utf8
 
 Markdown :: {}.{
 	parse : Str -> Try(Str, _)
@@ -53,27 +52,27 @@ render_list_items = |blocks| {
 
 render_inline : Str -> Try(Str, _)
 render_inline = |text| {
-	Utf8.parse_str(inline_parser, text)
+	inline_parser.parse_str(text)
 }
 
-plain_text : Parser(List(U8), Str)
-plain_text = Utf8.codeunit_satisfies(|byte| byte != '_')
+plain_text : Parser(List(U8), Str, _)
+plain_text = Parser.Utf8.codeunit_satisfies(|byte| byte != '_')
 	.one_or_more()
 	.map(Str.from_utf8_lossy)
 
-emphasis : Str, Str -> Parser(List(U8), Str)
+emphasis : Str, Str -> Parser(List(U8), Str, _)
 emphasis = |marker, tag| {
 	plain_text
-		.between(Utf8.string(marker), Utf8.string(marker))
+		.between(Parser.Utf8.string(marker), Parser.Utf8.string(marker))
 		.map(|text| wrap(tag, text))
 }
 
-inline_parser : Parser(List(U8), Str)
+inline_parser : Parser(List(U8), Str, _)
 inline_parser = Parser.one_of([
 	emphasis("__", "strong"),
 	emphasis("_", "em"),
 	plain_text,
-	Utf8.string("_"),
+	Parser.Utf8.string("_"),
 ]).many().map(|parts| Str.join_with(parts, ""))
 
 wrap : Str, Str -> Str
