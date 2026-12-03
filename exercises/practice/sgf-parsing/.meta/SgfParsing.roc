@@ -3,7 +3,6 @@
 ##
 
 import parser.Parser as P
-import parser.Utf8 as S
 
 SgfParsing :: {}.{
 	NodeProperties : Dict(Str, List(Str))
@@ -12,9 +11,9 @@ SgfParsing :: {}.{
 		is_eq : _
 	}
 
-	parse : Str -> Try(GameTree, [ParseError({ message : Str, offset : U64 })])
+	parse : Str -> Try(GameTree, [ParseError(P.Diagnostic(P.Problem(_)))])
 	parse = |sgf| {
-		S.parse_str(game_tree, sgf)
+		game_tree.parse_str(sgf)
 	}
 }
 
@@ -55,29 +54,29 @@ build_game_node = |node_props, alternatives| {
 	help(node_props, alternatives)
 }
 
-game_tree : P.Parser(List(U8), SgfParsing.GameTree)
+game_tree : P.Parser(List(U8), SgfParsing.GameTree, _)
 game_tree =
 	P.const(|node_props| |alternatives| build_game_node(node_props, alternatives))
-		.skip(S.codeunit('('))
+		.skip(P.Utf8.codeunit('('))
 		.keep(node.one_or_more())
 		.keep(sub_tree.many())
-		.skip(S.codeunit(')'))
+		.skip(P.Utf8.codeunit(')'))
 
-sub_tree : P.Parser(List(U8), SgfParsing.GameTree)
+sub_tree : P.Parser(List(U8), SgfParsing.GameTree, _)
 sub_tree =
 	P.const(|t| t)
 		.keep(
 			P.const(|t| t).keep(P.lazy(|_| game_tree)),
 		)
 
-node : P.Parser(List(U8), SgfParsing.NodeProperties)
+node : P.Parser(List(U8), SgfParsing.NodeProperties, _)
 node =
 	P.const(|s| s)
-		.skip(S.codeunit(';'))
+		.skip(P.Utf8.codeunit(';'))
 		.keep(P.many(property))
 		.map(|properties| Dict.from_list(properties))
 
-property : P.Parser(List(U8), (Str, List(Str)))
+property : P.Parser(List(U8), (Str, List(Str)), _)
 property =
 	P.map2(
 		prop_ident,
@@ -89,24 +88,24 @@ property =
 			),
 	)
 
-prop_ident : P.Parser(List(U8), List(U8))
+prop_ident : P.Parser(List(U8), List(U8), _)
 prop_ident =
 	P.one_or_more(uc_letter)
 
-prop_value : P.Parser(List(U8), List(U8))
+prop_value : P.Parser(List(U8), List(U8), _)
 prop_value =
 	P.const(|value| value)
-		.skip(S.codeunit('['))
+		.skip(P.Utf8.codeunit('['))
 		.keep(value_type) # in this exercise we don't support 'Compose'
-		.skip(S.codeunit(']'))
+		.skip(P.Utf8.codeunit(']'))
 
-value_type : P.Parser(List(U8), List(U8))
+value_type : P.Parser(List(U8), List(U8), _)
 value_type =
 	P.custom(
 		|input| {
 			help = |result, chars| {
 				match chars {
-					[] => Err(ParseError({ message: "No closing bracket", offset: input.len() }))
+					[] => Err(ParseError(P.Diagnostic.{ problem: UnclosedPropertyValue, location: InputOffset(input.len()), path: [] }))
 					[']', ..] => Ok({ value: result, rest: chars })
 					['\\', '\t', .. as rest] => help((result.append(' ')), rest)
 					['\\', '\n', .. as rest] => help(result, rest)
@@ -119,6 +118,6 @@ value_type =
 		},
 	)
 
-uc_letter : P.Parser(List(U8), U8)
+uc_letter : P.Parser(List(U8), U8, _)
 uc_letter =
-	S.codeunit_satisfies(|b| b >= 'A' and b <= 'Z')
+	P.Utf8.codeunit_satisfies(|b| b >= 'A' and b <= 'Z')

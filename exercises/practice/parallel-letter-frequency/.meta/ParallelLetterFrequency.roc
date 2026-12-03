@@ -31,7 +31,7 @@ ParallelLetterFrequency :: {}.{
 
 count_letters : Str -> Try(Dict(Str, U64), Case.Error)
 count_letters = |text| {
-	lowercase = Case.to_lower(text, Case.unicode_default, Case.unlimited_limits)?
+	lowercase = Case.to_lower(text, Case.MappingOptions.{ profile: Case.unicode_default, limits: Case.unlimited_limits })?
 	Scalar.iter(lowercase.text).fold(
 		Ok(Dict.empty()),
 		|result, item| {

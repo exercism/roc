@@ -3,7 +3,7 @@
 # File last updated on 2026-09-27
 app [] {
 	isodate: "https://github.com/imclerran/roc-isodate/releases/download/v0.9.0/FwUgHLFzeUzCCKjezbh5nGFxMAN7sFZEgiaZ2UBAhrsK.tar.zst",
-	unicode: "https://github.com/roc-lang/unicode/releases/download/4.3.3/AJfFMmhvmbgn7THAF1E1sofC3dZaVWPFmVV7GH8Bc7k7.tar.zst",
+	unicode: "https://github.com/roc-lang/unicode/releases/download/4.4.0/9qGDBYdjWTJFMhauxdUMpWHDQuzRd4E4E2dtBDHNffnS.tar.zst",
 }
 
 import Ledger exposing [format_entries]

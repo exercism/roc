@@ -1,5 +1,4 @@
 import parser.Parser
-import parser.Utf8
 
 SgfParsing :: {}.{
 	NodeProperties : Dict(Str, List(Str))

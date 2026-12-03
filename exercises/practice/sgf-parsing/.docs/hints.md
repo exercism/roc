@@ -2,7 +2,7 @@
 
 ## General
 
-- We added the `roc-parser` package to the app's header in `sgf-parsing-test.roc` (with alias `parser`), so you can use it if you want—particularly the `parser.Parser` module, and perhaps the `parser.Utf8` module as well.
+- We added the `roc-parser` package to the app's header in `sgf-parsing-test.roc` (with alias `parser`), so you can use it if you want—particularly the `parser.Parser` module, and its `Parser.Utf8` helpers.
   However, if you prefer to roll out your own solution from scratch, that's fine too!
 
 - If you use `roc-parser`, build small parsers and combine them.
