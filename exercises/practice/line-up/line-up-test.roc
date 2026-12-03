@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/line-up/canonical-data.json
-# File last updated on 2026-08-29
+# File last updated on 2026-12-03
 
 import LineUp exposing [format]
 
@@ -94,7 +94,7 @@ expect {
 	result = format("Nayra", 62)
 	result == "Nayra, you are the 62nd customer we serve today. Thank you!"
 }
-# format non-exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12
+# format exceptional ordinal numeral 72 ending in nd even though it is a multiple of 12
 expect {
 	result = format("Ugo", 72)
 	result == "Ugo, you are the 72nd customer we serve today. Thank you!"
@@ -104,7 +104,7 @@ expect {
 	result = format("Boris", 91)
 	result == "Boris, you are the 91st customer we serve today. Thank you!"
 }
-# format exceptional ordinal numeral 100
+# format non-exceptional ordinal numeral 100
 expect {
 	result = format("John", 100)
 	result == "John, you are the 100th customer we serve today. Thank you!"

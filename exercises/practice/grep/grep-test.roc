@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/grep/canonical-data.json
-# File last updated on 2026-11-05
+# File last updated on 2026-12-03
 
 import Grep exposing [grep]
 
@@ -114,13 +114,13 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, one match, no flags
+# Test grepping multiple files at once - Multiple files, one match, no flags
 expect {
 	result = grep("Agamemnon", [], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok("iliad.txt:Of Atreus, Agamemnon, King of men.")
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, no flags
+# Test grepping multiple files at once - Multiple files, several matches, no flags
 expect {
 	result = grep("may", [], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -130,7 +130,7 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, print line numbers flag
+# Test grepping multiple files at once - Multiple files, several matches, print line numbers flag
 expect {
 	result = grep("that", ["-n"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -141,7 +141,7 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, one match, print file names flag
+# Test grepping multiple files at once - Multiple files, several matches, print file names flag
 expect {
 	result = grep("who", ["-l"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -150,7 +150,7 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, case-insensitive flag
+# Test grepping multiple files at once - Multiple files, several matches, case-insensitive flag
 expect {
 	result = grep("TO", ["-i"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -167,7 +167,7 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, inverted flag
+# Test grepping multiple files at once - Multiple files, several matches, inverted flag
 expect {
 	result = grep("a", ["-v"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -177,25 +177,25 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, one match, match entire lines flag
+# Test grepping multiple files at once - Multiple files, one match, match entire lines flag
 expect {
 	result = grep("But I beseech your grace that I may know", ["-x"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok("midsummer-night.txt:But I beseech your grace that I may know")
 }
 
-# Test grepping multiples files at once - Multiple files, one match, multiple flags
+# Test grepping multiple files at once - Multiple files, one match, multiple flags
 expect {
 	result = grep("WITH LOSS OF EDEN, TILL ONE GREATER MAN", ["-n", "-i", "-x"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok("paradise-lost.txt:4:With loss of Eden, till one greater Man")
 }
 
-# Test grepping multiples files at once - Multiple files, no matches, various flags
+# Test grepping multiple files at once - Multiple files, no matches, various flags
 expect {
 	result = grep("Frodo", ["-n", "-l", "-x", "-i"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok("")
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, file flag takes precedence over line number flag
+# Test grepping multiple files at once - Multiple files, several matches, file flag takes precedence over line number flag
 expect {
 	result = grep("who", ["-n", "-l"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(
@@ -204,7 +204,7 @@ expect {
 	)
 }
 
-# Test grepping multiples files at once - Multiple files, several matches, inverted and match entire lines flags
+# Test grepping multiple files at once - Multiple files, several matches, inverted and match entire lines flags
 expect {
 	result = grep("Illustrious into Ades premature,", ["-x", "-v"], ["iliad.txt", "midsummer-night.txt", "paradise-lost.txt"])
 	result == Ok(

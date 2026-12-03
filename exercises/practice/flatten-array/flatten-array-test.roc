@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/flatten-array/canonical-data.json
-# File last updated on 2026-08-29
+# File last updated on 2026-12-03
 
 import FlattenArray exposing [flatten]
 
@@ -34,7 +34,7 @@ expect {
 	result == [0, 2, 2, 3, 8, 100, 4, 50, -2]
 }
 
-# 6 level nesting
+# 5 level nesting with multiple nested arrays
 expect {
 	result = flatten((NestedArray([Value(1), NestedArray([Value(2), NestedArray([NestedArray([Value(3)])]), NestedArray([Value(4), NestedArray([NestedArray([Value(5)])])]), Value(6), Value(7)]), Value(8)])))
 	result == [1, 2, 3, 4, 5, 6, 7, 8]
@@ -58,7 +58,7 @@ expect {
 	result == [1, 4]
 }
 
-# 6 level nested array with null values
+# 4 level nested array with null values
 expect {
 	result = flatten((NestedArray([Value(0), Value(2), NestedArray([NestedArray([Value(2), Value(3)]), Value(8), NestedArray([NestedArray([Value(100)])]), Null, NestedArray([NestedArray([Null])])]), Value(-2)])))
 	result == [0, 2, 2, 3, 8, 100, -2]
