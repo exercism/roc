@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/piecing-it-together/canonical-data.json
-# File last updated on 2026-09-01
+# File last updated on 2026-12-03
 
 import JigsawData
 
@@ -22,7 +22,7 @@ expect {
 	result == Ok({ pieces: 400, border: 76, inside: 324, rows: 20, columns: 20, aspect_ratio: 1.0, format: Square })
 }
 
-# 1500 pieces landscape puzzle with 30 rows and 1.6 aspect ratio
+# 1500 pieces landscape puzzle with 30 rows and 5:3 aspect ratio
 expect {
 	result = JigsawData.create({ rows: 30, aspect_ratio: 1.6666666666666667 })
 	result == Ok({ pieces: 1500, border: 156, inside: 1344, rows: 30, columns: 50, aspect_ratio: 1.6666666666666667, format: Landscape })

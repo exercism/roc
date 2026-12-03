@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/resistor-color-tolerance/canonical-data.json
-# File last updated on 2026-10-27
+# File last updated on 2026-12-03
 
 import Resistor exposing [decode_colors]
 
@@ -10,7 +10,7 @@ expect {
 	result == Ok({ resistance: Ohms(33), tolerance: 2 })
 }
 
-## Blue, gray, brown and violet
+## Blue, grey, brown and violet
 expect {
 	result = decode_colors([Blue, Grey, Brown, Violet])
 	result == Ok({ resistance: Ohms(680), tolerance: 0.1 })
@@ -22,7 +22,7 @@ expect {
 	result == Ok({ resistance: Kiloohms(2), tolerance: 0.5 })
 }
 
-## Green, brownm orange and grey
+## Green, brown, orange and grey
 expect {
 	result = decode_colors([Green, Brown, Orange, Grey])
 	result == Ok({ resistance: Kiloohms(51), tolerance: 0.05 })
@@ -46,13 +46,13 @@ expect {
 	result == Ok({ resistance: Megaohms(2.54), tolerance: 1 })
 }
 
-## Blue, gray, white, brown and brown
+## Blue, grey, white, brown and brown
 expect {
 	result = decode_colors([Blue, Grey, White, Brown, Brown])
 	result == Ok({ resistance: Kiloohms(6.89), tolerance: 1 })
 }
 
-## Violet, orange, red and gray
+## Violet, orange, red and grey
 expect {
 	result = decode_colors([Violet, Orange, Red, Grey])
 	result == Ok({ resistance: Kiloohms(7.3), tolerance: 0.05 })
