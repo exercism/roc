@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/bowling/canonical-data.json
-# File last updated on 2026-08-29
+# File last updated on 2026-12-03
 
 import Bowling
 
@@ -276,7 +276,7 @@ expect {
 	result.is_ok()
 }
 
-# the second bonus rolls after a strike in the last frame cannot be a strike if the first one is not a strike
+# the second bonus roll after a strike in the last frame cannot be a strike if the first one is not a strike
 expect {
 	rolls = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10, 6]
 	game = game_with_previous_rolls(rolls)?

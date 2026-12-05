@@ -1,6 +1,6 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/swift-scheduling/canonical-data.json
-# File last updated on 2026-10-07
+# File last updated on 2026-12-03
 app [] {
 	isodate: "https://github.com/imclerran/roc-isodate/releases/download/v0.9.0/FwUgHLFzeUzCCKjezbh5nGFxMAN7sFZEgiaZ2UBAhrsK.tar.zst",
 }
@@ -115,7 +115,7 @@ expect {
 	result == "2014-11-03T08:00:00"
 }
 
-## 4M in the ninth month translates to the first workday of the fourth month of next year
+## 4M in the eleventh month translates to the first workday of the fourth month of next year
 expect {
 	result = delivery_date({
 		meeting_start: "2019-11-18T15:15:00",
