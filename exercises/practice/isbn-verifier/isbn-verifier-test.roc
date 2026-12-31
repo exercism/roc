@@ -1,22 +1,22 @@
 # These tests are auto-generated with test data from:
 # https://github.com/exercism/problem-specifications/tree/main/exercises/isbn-verifier/canonical-data.json
-# File last updated on 2026-08-29
+# File last updated on 2026-12-31
 
 import IsbnVerifier exposing [is_valid]
 
-# valid isbn
+# valid ISBN
 expect {
 	result = is_valid("3-598-21508-8")
 	result == Bool.True
 }
 
-# invalid isbn check digit
+# invalid ISBN check digit
 expect {
 	result = is_valid("3-598-21508-9")
 	result == Bool.False
 }
 
-# valid isbn with a check digit of 10
+# valid ISBN with a check digit of 10
 expect {
 	result = is_valid("3-598-21507-X")
 	result == Bool.True
@@ -28,13 +28,13 @@ expect {
 	result == Bool.False
 }
 
-# invalid check digit in isbn is not treated as zero
+# invalid check digit in ISBN is not treated as zero
 expect {
 	result = is_valid("4-598-21507-B")
 	result == Bool.False
 }
 
-# invalid character in isbn is not treated as zero
+# invalid character in ISBN is not treated as zero
 expect {
 	result = is_valid("3-598-P1581-X")
 	result == Bool.False
@@ -58,37 +58,37 @@ expect {
 	result == Bool.False
 }
 
-# valid isbn without separating dashes
+# valid ISBN without separating dashes
 expect {
 	result = is_valid("3598215088")
 	result == Bool.True
 }
 
-# isbn without separating dashes and X as check digit
+# ISBN without separating dashes and X as check digit
 expect {
 	result = is_valid("359821507X")
 	result == Bool.True
 }
 
-# isbn without check digit and dashes
+# ISBN without check digit and dashes
 expect {
 	result = is_valid("359821507")
 	result == Bool.False
 }
 
-# too long isbn and no dashes
+# too long ISBN and no dashes
 expect {
 	result = is_valid("3598215078X")
 	result == Bool.False
 }
 
-# too short isbn
+# too short ISBN
 expect {
 	result = is_valid("00")
 	result == Bool.False
 }
 
-# isbn without check digit
+# ISBN without check digit
 expect {
 	result = is_valid("3-598-21507")
 	result == Bool.False
@@ -100,7 +100,7 @@ expect {
 	result == Bool.False
 }
 
-# empty isbn
+# empty ISBN
 expect {
 	result = is_valid("")
 	result == Bool.False
@@ -124,7 +124,7 @@ expect {
 	result == Bool.False
 }
 
-# input is too long but contains a valid isbn
+# input is too long but contains a valid ISBN
 expect {
 	result = is_valid("98245726788")
 	result == Bool.False
